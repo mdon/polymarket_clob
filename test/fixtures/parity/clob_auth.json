@@ -1,0 +1,31 @@
+{
+  "address": "0xea413aEcF68483beA57a8Ce8D491953AeEb9Fc7A",
+  "chain_id": 137,
+  "domain": {
+    "chainId": 137,
+    "name": "ClobAuthDomain",
+    "version": "1"
+  },
+  "headers": {
+    "POLY_ADDRESS": "0xea413aEcF68483beA57a8Ce8D491953AeEb9Fc7A",
+    "POLY_NONCE": "7",
+    "POLY_SIGNATURE": "0xebc8349c3d6f3939334563cbad0205f52599b6444c88862dfab78245f20e8fe9251788ed5c22dd582fd119906c8318f30e461a87be6a1a97a9bc79d405669b121b",
+    "POLY_TIMESTAMP": "1712345678"
+  },
+  "message": {
+    "address": "0xea413aEcF68483beA57a8Ce8D491953AeEb9Fc7A",
+    "message": "This message attests that I control the given wallet",
+    "nonce": 7,
+    "timestamp": "1712345678"
+  },
+  "name": "polygon_clob_auth_nonce_7",
+  "nonce": 7,
+  "private_key": "0x59c6995e998f97a5a0044976f094538f4f0eb6e095e3875038fc2b94efc60e77",
+  "signature": "0xebc8349c3d6f3939334563cbad0205f52599b6444c88862dfab78245f20e8fe9251788ed5c22dd582fd119906c8318f30e461a87be6a1a97a9bc79d405669b121b",
+  "source": {
+    "client": "Polymarket/py-clob-client-v2",
+    "commit": "a2ec069fb66096e2b80ff0b7fdf628fc41d6352c",
+    "path": "py_clob_client_v2/signing/eip712.py"
+  },
+  "timestamp": 1712345678
+}

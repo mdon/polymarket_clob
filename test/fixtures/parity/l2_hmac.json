@@ -1,0 +1,24 @@
+{
+  "address": "0xea413aEcF68483beA57a8Ce8D491953AeEb9Fc7A",
+  "api_key": "fixture-api-key",
+  "api_passphrase": "fixture-passphrase",
+  "api_secret": "c2VjcmV0LWtleS0zMi1ieXRlcy0xMjM0NTY=",
+  "body": "{\"order\":{\"tokenId\":\"123\",\"side\":\"BUY\"},\"orderType\":\"GTC\"}",
+  "headers": {
+    "POLY_ADDRESS": "0xea413aEcF68483beA57a8Ce8D491953AeEb9Fc7A",
+    "POLY_API_KEY": "fixture-api-key",
+    "POLY_PASSPHRASE": "fixture-passphrase",
+    "POLY_SIGNATURE": "tr2MxjpOOfmEnJnz1ucVeDunn79e-ZgDKm-Vmj4etvQ=",
+    "POLY_TIMESTAMP": "1712345678"
+  },
+  "method": "POST",
+  "name": "l2_hmac_post_order",
+  "request_path": "/order",
+  "signature": "tr2MxjpOOfmEnJnz1ucVeDunn79e-ZgDKm-Vmj4etvQ=",
+  "source": {
+    "client": "Polymarket/py-clob-client-v2",
+    "commit": "a2ec069fb66096e2b80ff0b7fdf628fc41d6352c",
+    "path": "py_clob_client_v2/signing/hmac.py"
+  },
+  "timestamp": "1712345678"
+}
