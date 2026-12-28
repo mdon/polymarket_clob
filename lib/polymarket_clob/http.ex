@@ -102,12 +102,17 @@ defmodule PolymarketClob.HTTP do
     |> normalize(path)
   end
 
-  defp normalize({:ok, %Req.Response{status: status, body: body}}, _path)
-       when status in 200..299 do
+  # Public only so the tests can feed it results the locked Req version
+  # cannot produce (Req 0.8's %JSON.DecodeError{}); not part of the API.
+  @doc false
+  def normalize(result, path)
+
+  def normalize({:ok, %Req.Response{status: status, body: body}}, _path)
+      when status in 200..299 do
     {:ok, body}
   end
 
-  defp normalize({:ok, %Req.Response{status: status, body: body}}, path) do
+  def normalize({:ok, %Req.Response{status: status, body: body}}, path) do
     {:error,
      %Error{
        reason: :http_error,
@@ -120,8 +125,8 @@ defmodule PolymarketClob.HTTP do
 
   # Req up to 0.7 decodes JSON with Jason; Req 0.8 (Elixir's JSON) returns
   # %JSON.DecodeError{} instead. Both are a body that was not valid JSON.
-  defp normalize({:error, %struct{} = error}, path)
-       when struct in [Jason.DecodeError, JSON.DecodeError] do
+  def normalize({:error, %struct{} = error}, path)
+      when struct in [Jason.DecodeError, JSON.DecodeError] do
     {:error,
      %Error{
        reason: :decode_error,
@@ -130,7 +135,7 @@ defmodule PolymarketClob.HTTP do
      }}
   end
 
-  defp normalize({:error, error}, path) do
+  def normalize({:error, error}, path) do
     {:error,
      %Error{
        reason: :transport_error,

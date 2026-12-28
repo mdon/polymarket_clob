@@ -223,6 +223,20 @@ defmodule PolymarketClob.HTTPTest do
              HTTP.public_request(:get, "/broken", plug: plug, retry: false)
   end
 
+  # The locked Req (0.7) decodes with Jason, so the test above never yields
+  # Req 0.8's %JSON.DecodeError{}; feed both structs to normalize/2 directly.
+  test "normalize/2 maps Jason's and Elixir's JSON decode errors to :decode_error" do
+    for error <- [
+          %JSON.DecodeError{message: "unexpected end of JSON binary", offset: 14, data: ""},
+          %Jason.DecodeError{position: 14, token: nil, data: ~s({"truncated": )}
+        ] do
+      assert {:error, %Error{reason: :decode_error, request_path: "/broken", message: message}} =
+               HTTP.normalize({:error, error}, "/broken")
+
+      assert message == Exception.message(error)
+    end
+  end
+
   test "normalizes transport errors" do
     plug = fn conn ->
       Req.Test.transport_error(conn, :timeout)
