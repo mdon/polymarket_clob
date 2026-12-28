@@ -212,6 +212,17 @@ defmodule PolymarketClob.HTTPTest do
             }} = HTTP.public_request(:get, "/bad", plug: plug, retry: false)
   end
 
+  test "normalizes a JSON body that does not parse as a decode error" do
+    plug = fn conn ->
+      conn
+      |> Plug.Conn.put_resp_content_type("application/json")
+      |> Plug.Conn.send_resp(200, ~s({"truncated": ))
+    end
+
+    assert {:error, %Error{reason: :decode_error, request_path: "/broken"}} =
+             HTTP.public_request(:get, "/broken", plug: plug, retry: false)
+  end
+
   test "normalizes transport errors" do
     plug = fn conn ->
       Req.Test.transport_error(conn, :timeout)

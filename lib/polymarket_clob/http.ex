@@ -118,7 +118,10 @@ defmodule PolymarketClob.HTTP do
      }}
   end
 
-  defp normalize({:error, %Jason.DecodeError{} = error}, path) do
+  # Req up to 0.7 decodes JSON with Jason; Req 0.8 (Elixir's JSON) returns
+  # %JSON.DecodeError{} instead. Both are a body that was not valid JSON.
+  defp normalize({:error, %struct{} = error}, path)
+       when struct in [Jason.DecodeError, JSON.DecodeError] do
     {:error,
      %Error{
        reason: :decode_error,
