@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 - 2026-12-29
+
+### Fixed
+
+- **Ready for Req 0.8.** Req 0.8 decodes JSON with Elixir's own `JSON` and
+  returns `%JSON.DecodeError{}` for a malformed body, which was reported as
+  `:transport_error`. Both decode-error structs now give `:decode_error`.
+  The `{:req, "~> 0.5"}` requirement already admits Req 0.8 once it is
+  final.
+
 ## 0.2.0 - 2026-07-25
 
 ### Added
